@@ -1,0 +1,20 @@
+{
+  "name": "SaaS explainer",
+  "kind": "video-type",
+  "created": "2026-12-11",
+  "setup_done": true,
+  "about": {
+    "video_kinds": "software explainers, product launches, feature promos",
+    "usual_length": "45 to 90 seconds",
+    "usual_shape": "1920x1080, plus 1080x1920 when asked",
+    "cta": "book a demo or start free"
+  },
+  "brand": {
+    "creator_name": "SaaS explainer",
+    "brand_name": "SaaS explainer",
+    "niche": "explaining software to the people who would buy it",
+    "accent": "#4C7DFF",
+    "accent_name": "blue"
+  },
+  "skills": {}
+}

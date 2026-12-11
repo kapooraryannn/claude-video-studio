@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Windows (WSL) and Linux have no Apple video encoder. The editing styles ask for it by name, so this passes the same
+# request to the ordinary H.264 encoder instead. Everything else goes straight through.
+me="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+real=""
+IFS=: read -r -a dirs <<< "$PATH"
+for d in "${dirs[@]}"; do
+  [ "$d" = "$me" ] && continue
+  if [ -x "$d/ffmpeg" ]; then real="$d/ffmpeg"; break; fi
+done
+[ -n "$real" ] || { echo "ffmpeg is not installed" >&2; exit 127; }
+case " $* " in *videotoolbox*) ;; *) exec "$real" "$@";; esac
+out=(); prev=""
+for x in "$@"; do
+  case "$x" in
+    hevc_videotoolbox|h264_videotoolbox) out+=("libx264" "-preset" "veryfast" "-pix_fmt" "yuv420p");;
+    hvc1) if [ "$prev" = "-tag:v" ]; then unset "out[$((${#out[@]}-1))]"; else out+=("$x"); fi;;
+    *) out+=("$x");;
+  esac
+  prev="$x"
+done
+exec "$real" "${out[@]}"

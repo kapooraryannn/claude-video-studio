@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Stops videos, big files and keys from being shared by accident.
+R="$(git rev-parse --show-toplevel)"
+if [ -x "$R/.tools/venv/bin/python3" ]; then P="$R/.tools/venv/bin/python3"; else P=python3; fi
+exec "$P" "$R/tools/studio.py" check-staged

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# The team's one command. Type ./studio for the menu.
+_p="${BASH_SOURCE[0]}"
+while [ -L "$_p" ]; do _d="$(cd "$(dirname "$_p")" && pwd)"; _p="$(readlink "$_p")"; case "$_p" in /*) ;; *) _p="$_d/$_p";; esac; done
+STUDIO_HOME="$(cd "$(dirname "$_p")" && pwd)"
+. "$STUDIO_HOME/tools/env.sh"
+PY="$STUDIO_HOME/.tools/venv/bin/python3"
+if [ ! -x "$PY" ]; then
+  case "${1:-}" in
+    --help|help) PY=python3;;
+    *) echo "The studio is not installed yet. Run:  cd \"$STUDIO_HOME\" && ./install.sh"; exit 1;;
+  esac
+fi
+case "${1:-}" in
+  open)
+    "$PY" "$STUDIO_HOME/tools/studio.py" prepare "${2:-}" || exit 1
+    W="$("$PY" "$STUDIO_HOME/tools/studio.py" path "$2")" || exit 1
+    command -v claude >/dev/null || { echo "Claude Code is not installed. Run ./install.sh again."; exit 1; }
+    cd "$W" && exec claude "${@:3}";;
+  *) exec "$PY" "$STUDIO_HOME/tools/studio.py" "$@";;
+esac

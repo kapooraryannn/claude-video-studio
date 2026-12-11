@@ -1,0 +1,20 @@
+{
+  "name": "Talking-head reels",
+  "kind": "video-type",
+  "created": "2026-12-11",
+  "setup_done": true,
+  "about": {
+    "video_kinds": "one person talking to camera",
+    "usual_length": "45 to 90 seconds",
+    "usual_shape": "1080x1920",
+    "cta": "ask in the brief"
+  },
+  "brand": {
+    "creator_name": "Talking-head reels",
+    "brand_name": "Talking-head reels",
+    "niche": "short social videos of one person sharing what they know",
+    "accent": "#4C7DFF",
+    "accent_name": "blue"
+  },
+  "skills": {}
+}

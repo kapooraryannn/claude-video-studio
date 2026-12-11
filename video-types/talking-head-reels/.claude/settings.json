@@ -1,0 +1,13 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {"hooks": [{"type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/../../tools/session-start.sh\"", "timeout": 120}]}
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(ffmpeg:*)", "Bash(ffprobe:*)", "Bash(npx hyperframes:*)", "Bash(hyperframes:*)",
+      "Bash(\"$STUDIO_HOME/studio\":*)", "Edit(./**)", "Write(./**)"
+    ]
+  }
+}

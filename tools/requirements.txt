@@ -1,0 +1,7 @@
+pillow>=11
+numpy>=2
+requests>=2.32
+fonttools>=4.55
+brotli>=1.1
+opencv-python-headless>=4.10,<5
+yt-dlp[default]

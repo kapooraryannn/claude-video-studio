@@ -1,0 +1,20 @@
+{
+  "name": "Podcast clips",
+  "kind": "video-type",
+  "created": "2026-12-11",
+  "setup_done": true,
+  "about": {
+    "video_kinds": "clips from podcasts, calls and interviews",
+    "usual_length": "40 to 75 seconds",
+    "usual_shape": "1080x1920",
+    "cta": "watch the full episode"
+  },
+  "brand": {
+    "creator_name": "Podcast clips",
+    "brand_name": "Podcast clips",
+    "niche": "the best moments of long conversations",
+    "accent": "#4C7DFF",
+    "accent_name": "blue"
+  },
+  "skills": {}
+}

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.ttf binary
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.pdf binary
+# two people adding lessons at once: keep both
+clients/*/LESSONS.md merge=union
+video-types/*/LESSONS.md merge=union

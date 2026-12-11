@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Windows (WSL) and Linux have no Apple Vision. The editing skills compile small Swift face finders; here the
+"compiled" program is a launcher for tools/face_tool.py, which gives the same output using OpenCV."""
+import os, sys
+a = sys.argv[1:]
+src = next((x for x in a if x.endswith(".swift")), "")
+out = a[a.index("-o") + 1] if "-o" in a else "a.out"
+mode = {"faces.swift": "faces", "face_boxes.swift": "boxes", "gaze.swift": "gaze"}.get(os.path.basename(src))
+if not mode:
+    sys.exit(f"swiftc is not available on this computer, and there is no replacement for {src}")
+tool = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), "face_tool.py")
+venv = os.path.join(os.path.dirname(os.path.dirname(tool)), ".tools", "venv", "bin", "python3")
+python = venv if os.path.exists(venv) else sys.executable
+open(out, "w").write(f'#!/bin/sh\nexec "{python}" "{tool}" {mode} "$@"\n')
+os.chmod(out, 0o755)

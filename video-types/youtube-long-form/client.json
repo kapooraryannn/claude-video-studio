@@ -1,0 +1,20 @@
+{
+  "name": "YouTube long-form",
+  "kind": "video-type",
+  "created": "2026-12-11",
+  "setup_done": true,
+  "about": {
+    "video_kinds": "lessons, tutorials, VSLs",
+    "usual_length": "8 to 30 minutes",
+    "usual_shape": "1920x1080",
+    "cta": "ask in the brief"
+  },
+  "brand": {
+    "creator_name": "YouTube long-form",
+    "brand_name": "YouTube long-form",
+    "niche": "teaching on YouTube",
+    "accent": "#4C7DFF",
+    "accent_name": "blue"
+  },
+  "skills": {}
+}

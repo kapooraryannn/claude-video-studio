@@ -1,0 +1,15 @@
+name: Test install
+on:
+  workflow_dispatch:
+  push:
+    paths: ["install.sh", "studio", "tools/**", "versions.env", "skills/**", "templates/**"]
+jobs:
+  ubuntu:              # the same Ubuntu that runs on the team's Windows PCs
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./install.sh --yes
+      - run: ./studio new "Test Client" && ./studio set test-client accent=#1E6BFF && ./studio build test-client
+      - run: ./studio status
+      - run: ./studio qc .tools/test/test.mp4 --silent

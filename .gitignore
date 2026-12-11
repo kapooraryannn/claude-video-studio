@@ -1,0 +1,54 @@
+# this computer only
+/.tools/
+/local/
+**/settings.local.json
+# made fresh for each client
+clients/*/.studio/
+clients/*/.claude/skills/
+clients/*/.claude/skills.new/
+clients/*/.claude/agents/
+video-types/*/.studio/
+video-types/*/.claude/skills/
+video-types/*/.claude/skills.new/
+video-types/*/.claude/agents/
+# footage and videos are never shared
+clients/*/videos/
+video-types/*/videos/
+clients/*/brand/assets/proof/
+video-types/*/brand/assets/proof/
+clients/*/brand/assets/sfx_map.json
+clients/*/brand/assets/music.json
+video-types/*/brand/assets/sfx_map.json
+video-types/*/brand/assets/music.json
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.webm
+*.avi
+*.mxf
+*.braw
+*.wav
+*.aif
+*.aiff
+*.flac
+*.mp3
+*.m4a
+!skills/media-use/audio/assets/sfx/*.mp3
+# secrets and clutter
+.env
+.env.*
+*.pem
+*.key
+.DS_Store
+__pycache__/
+node_modules/
+# the studio's own fonts are added to every client automatically
+clients/*/brand/assets/fonts/Inter-Black.ttf
+clients/*/brand/assets/fonts/Inter-Bold.ttf
+clients/*/brand/assets/fonts/Inter-SemiBold.ttf
+clients/*/brand/assets/fonts/PlayfairDisplay-Italic.ttf
+video-types/*/brand/assets/fonts/Inter-Black.ttf
+video-types/*/brand/assets/fonts/Inter-Bold.ttf
+video-types/*/brand/assets/fonts/Inter-SemiBold.ttf
+video-types/*/brand/assets/fonts/PlayfairDisplay-Italic.ttf
